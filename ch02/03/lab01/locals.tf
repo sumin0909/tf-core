@@ -18,21 +18,21 @@ locals {
       }]
     })
 
-  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+    policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
 
   }
 
   instance = {
     name = "ssm_test"
 
-    ami = "ami-0c003e98ceffee43e"
-    instance_type = "t3.small"
+    ami                         = "ami-0c003e98ceffee43e"
+    instance_type               = "t3.small"
     associate_public_ip_address = true
 
     allow_access = {
-        port = 80
-        protocol    = "tcp"
-        cidr_blocks = ["0.0.0.0/0"]
+      port        = 80
+      protocol    = "tcp"
+      cidr_blocks = ["0.0.0.0/0"]
     }
   }
 }
