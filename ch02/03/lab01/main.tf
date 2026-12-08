@@ -42,11 +42,11 @@ resource "aws_security_group" "instance" {
 }
 
 resource "aws_instance" "ssm_test" {
-  ami                    = local.instance.ami
-  instance_type          = local.instance.instance_type
+  ami                         = local.instance.ami
+  instance_type               = local.instance.instance_type
   associate_public_ip_address = local.instance.associate_public_ip_address
-  vpc_security_group_ids = [aws_security_group.instance.id]
-  iam_instance_profile   = aws_iam_instance_profile.instance.name
+  vpc_security_group_ids      = [aws_security_group.instance.id]
+  iam_instance_profile        = aws_iam_instance_profile.instance.name
 
   depends_on = [aws_iam_instance_profile.instance]
 

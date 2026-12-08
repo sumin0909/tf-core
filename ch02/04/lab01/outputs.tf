@@ -1,8 +1,8 @@
 output "instance" {
   value = {
     (local.instance.name) = {
-        id = aws_instance.ssm_test.id
-        public_ip = aws_instance.ssm_test.public_ip
+      id        = aws_instance.ssm_test.id
+      public_ip = aws_instance.ssm_test.public_ip
     }
 
   }
@@ -10,9 +10,9 @@ output "instance" {
 
 output "sg" {
   value = {
-        id = aws_security_group.instance.id
-        name = aws_security_group.instance.name
-    }
+    id   = aws_security_group.instance.id
+    name = aws_security_group.instance.name
+  }
 
 }
 

@@ -24,30 +24,30 @@ resource "aws_iam_role_policy_attachment" "instance" {
 
 resource "aws_iam_instance_profile" "instance" {
   name = "${local.namespace}-iamprofile-instance"
-  role = aws_iam_role.instance.name 
+  role = aws_iam_role.instance.name
 }
 
 resource "aws_security_group" "instance" {
+  name = "${local.namespace}-sg-instance"
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
     name = "${local.namespace}-sg-instance"
 
-    egress {
-        from_port = 0
-        to_port = 0
-        protocol = "-1"
-        cidr_blocks = ["0.0.0.0/0"]
-    }
-
-    tags = {
-        name = "${local.namespace}-sg-instance"
-      
-    }
+  }
 }
 
 resource "aws_instance" "ssm_test" {
-  ami = "ami-0c003e98ceffee43e"
-  instance_type = "t3.small"
+  ami                    = "ami-0c003e98ceffee43e"
+  instance_type          = "t3.small"
   vpc_security_group_ids = [aws_security_group.instance.id]
-  iam_instance_profile = aws_iam_instance_profile.instance.name
+  iam_instance_profile   = aws_iam_instance_profile.instance.name
 
   depends_on = [aws_iam_instance_profile.instance]
 
