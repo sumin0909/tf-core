@@ -1,6 +1,6 @@
 locals {
   org     = "tf-core"
-  project = "lab1"
+  project = "lab01"
 
   namespace = "${local.org}-${local.project}"
 
